@@ -1,0 +1,746 @@
+[
+  {
+    "timestamp": "20251120-220445",
+    "video_path": "franka_gello_data/put_pocky_into_box/20251120_220445/wrist_view.mp4",
+    "task": "Put pocky into box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-220445",
+    "video_path": "franka_gello_data/put_pocky_into_box/20251120_220445/shoulder_view.mp4",
+    "task": "Put pocky into box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-220403",
+    "video_path": "franka_gello_data/put_pocky_into_box/20251120_220403/wrist_view.mp4",
+    "task": "Put pocky into box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-220403",
+    "video_path": "franka_gello_data/put_pocky_into_box/20251120_220403/shoulder_view.mp4",
+    "task": "Put pocky into box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-220428",
+    "video_path": "franka_gello_data/put_pocky_into_box/20251120_220428/wrist_view.mp4",
+    "task": "Put pocky into box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-220428",
+    "video_path": "franka_gello_data/put_pocky_into_box/20251120_220428/shoulder_view.mp4",
+    "task": "Put pocky into box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171343",
+    "video_path": "franka_gello_data/put_candy_into_bowl/20251120_171343/wrist_view.mp4",
+    "task": "Put candy into bowl.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171343",
+    "video_path": "franka_gello_data/put_candy_into_bowl/20251120_171343/shoulder_view.mp4",
+    "task": "Put candy into bowl.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171452",
+    "video_path": "franka_gello_data/put_candy_into_bowl/20251120_171452/wrist_view.mp4",
+    "task": "Put candy into bowl.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171452",
+    "video_path": "franka_gello_data/put_candy_into_bowl/20251120_171452/shoulder_view.mp4",
+    "task": "Put candy into bowl.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103904",
+    "video_path": "franka_gello_data/press_enter_and_then_space_key/20251121_103904/wrist_view.mp4",
+    "task": "Press enter and then space key.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103904",
+    "video_path": "franka_gello_data/press_enter_and_then_space_key/20251121_103904/shoulder_view.mp4",
+    "task": "Press enter and then space key.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103840",
+    "video_path": "franka_gello_data/press_enter_and_then_space_key/20251121_103840/wrist_view.mp4",
+    "task": "Press enter and then space key.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103840",
+    "video_path": "franka_gello_data/press_enter_and_then_space_key/20251121_103840/shoulder_view.mp4",
+    "task": "Press enter and then space key.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103925",
+    "video_path": "franka_gello_data/press_enter_and_then_space_key/20251121_103925/wrist_view.mp4",
+    "task": "Press enter and then space key.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103925",
+    "video_path": "franka_gello_data/press_enter_and_then_space_key/20251121_103925/shoulder_view.mp4",
+    "task": "Press enter and then space key.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-153105",
+    "video_path": "franka_gello_data/pick_up_the_cube/20251120_153105/wrist_view.mp4",
+    "task": "Pick up the cube.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-153105",
+    "video_path": "franka_gello_data/pick_up_the_cube/20251120_153105/shoulder_view.mp4",
+    "task": "Pick up the cube.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-153159",
+    "video_path": "franka_gello_data/pick_up_the_cube/20251120_153159/wrist_view.mp4",
+    "task": "Pick up the cube.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-153159",
+    "video_path": "franka_gello_data/pick_up_the_cube/20251120_153159/shoulder_view.mp4",
+    "task": "Pick up the cube.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-153138",
+    "video_path": "franka_gello_data/pick_up_the_cube/20251120_153138/wrist_view.mp4",
+    "task": "Pick up the cube.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-153138",
+    "video_path": "franka_gello_data/pick_up_the_cube/20251120_153138/shoulder_view.mp4",
+    "task": "Pick up the cube.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103544",
+    "video_path": "franka_gello_data/pour_tea/20251121_103544/wrist_view.mp4",
+    "task": "Pour tea.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103544",
+    "video_path": "franka_gello_data/pour_tea/20251121_103544/shoulder_view.mp4",
+    "task": "Pour tea.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103646",
+    "video_path": "franka_gello_data/pour_tea/20251121_103646/wrist_view.mp4",
+    "task": "Pour tea.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103646",
+    "video_path": "franka_gello_data/pour_tea/20251121_103646/shoulder_view.mp4",
+    "task": "Pour tea.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103613",
+    "video_path": "franka_gello_data/pour_tea/20251121_103613/wrist_view.mp4",
+    "task": "Pour tea.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103613",
+    "video_path": "franka_gello_data/pour_tea/20251121_103613/shoulder_view.mp4",
+    "task": "Pour tea.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165253",
+    "video_path": "franka_gello_data/put_banana_in_plate/20251120_165253/wrist_view.mp4",
+    "task": "Put banana in plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165253",
+    "video_path": "franka_gello_data/put_banana_in_plate/20251120_165253/shoulder_view.mp4",
+    "task": "Put banana in plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165320",
+    "video_path": "franka_gello_data/put_banana_in_plate/20251120_165320/wrist_view.mp4",
+    "task": "Put banana in plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165320",
+    "video_path": "franka_gello_data/put_banana_in_plate/20251120_165320/shoulder_view.mp4",
+    "task": "Put banana in plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165227",
+    "video_path": "franka_gello_data/put_banana_in_plate/20251120_165227/wrist_view.mp4",
+    "task": "Put banana in plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165227",
+    "video_path": "franka_gello_data/put_banana_in_plate/20251120_165227/shoulder_view.mp4",
+    "task": "Put banana in plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145628",
+    "video_path": "franka_gello_data/put_the_candy_on_the_plate/20251121_145628/wrist_view.mp4",
+    "task": "Put the candy on the plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145628",
+    "video_path": "franka_gello_data/put_the_candy_on_the_plate/20251121_145628/shoulder_view.mp4",
+    "task": "Put the candy on the plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145607",
+    "video_path": "franka_gello_data/put_the_candy_on_the_plate/20251121_145607/wrist_view.mp4",
+    "task": "Put the candy on the plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145607",
+    "video_path": "franka_gello_data/put_the_candy_on_the_plate/20251121_145607/shoulder_view.mp4",
+    "task": "Put the candy on the plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145543",
+    "video_path": "franka_gello_data/put_the_candy_on_the_plate/20251121_145543/wrist_view.mp4",
+    "task": "Put the candy on the plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145543",
+    "video_path": "franka_gello_data/put_the_candy_on_the_plate/20251121_145543/shoulder_view.mp4",
+    "task": "Put the candy on the plate.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191520",
+    "video_path": "franka_gello_data/pack_and_close_the_box/20251120_191520/wrist_view.mp4",
+    "task": "Pack and close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191520",
+    "video_path": "franka_gello_data/pack_and_close_the_box/20251120_191520/shoulder_view.mp4",
+    "task": "Pack and close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191655",
+    "video_path": "franka_gello_data/pack_and_close_the_box/20251120_191655/wrist_view.mp4",
+    "task": "Pack and close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191655",
+    "video_path": "franka_gello_data/pack_and_close_the_box/20251120_191655/shoulder_view.mp4",
+    "task": "Pack and close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191615",
+    "video_path": "franka_gello_data/pack_and_close_the_box/20251120_191615/wrist_view.mp4",
+    "task": "Pack and close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191615",
+    "video_path": "franka_gello_data/pack_and_close_the_box/20251120_191615/shoulder_view.mp4",
+    "task": "Pack and close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142956",
+    "video_path": "franka_gello_data/put_the_block_into_the_cup/20251121_142956/wrist_view.mp4",
+    "task": "Put the block into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142956",
+    "video_path": "franka_gello_data/put_the_block_into_the_cup/20251121_142956/shoulder_view.mp4",
+    "task": "Put the block into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142911",
+    "video_path": "franka_gello_data/put_the_block_into_the_cup/20251121_142911/wrist_view.mp4",
+    "task": "Put the block into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142911",
+    "video_path": "franka_gello_data/put_the_block_into_the_cup/20251121_142911/shoulder_view.mp4",
+    "task": "Put the block into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142931",
+    "video_path": "franka_gello_data/put_the_block_into_the_cup/20251121_142931/wrist_view.mp4",
+    "task": "Put the block into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142931",
+    "video_path": "franka_gello_data/put_the_block_into_the_cup/20251121_142931/shoulder_view.mp4",
+    "task": "Put the block into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-163115",
+    "video_path": "franka_gello_data/put_all_the_cubes_into_the_cup/20251120_163115/wrist_view.mp4",
+    "task": "Put all the cubes into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-163115",
+    "video_path": "franka_gello_data/put_all_the_cubes_into_the_cup/20251120_163115/shoulder_view.mp4",
+    "task": "Put all the cubes into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-163000",
+    "video_path": "franka_gello_data/put_all_the_cubes_into_the_cup/20251120_163000/wrist_view.mp4",
+    "task": "Put all the cubes into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-163000",
+    "video_path": "franka_gello_data/put_all_the_cubes_into_the_cup/20251120_163000/shoulder_view.mp4",
+    "task": "Put all the cubes into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-170525",
+    "video_path": "franka_gello_data/fold_the_towel/20251120_170525/wrist_view.mp4",
+    "task": "Fold the towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-170525",
+    "video_path": "franka_gello_data/fold_the_towel/20251120_170525/shoulder_view.mp4",
+    "task": "Fold the towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-170708",
+    "video_path": "franka_gello_data/fold_the_towel/20251120_170708/wrist_view.mp4",
+    "task": "Fold the towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-170708",
+    "video_path": "franka_gello_data/fold_the_towel/20251120_170708/shoulder_view.mp4",
+    "task": "Fold the towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-170552",
+    "video_path": "franka_gello_data/fold_the_towel/20251120_170552/wrist_view.mp4",
+    "task": "Fold the towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-170552",
+    "video_path": "franka_gello_data/fold_the_towel/20251120_170552/shoulder_view.mp4",
+    "task": "Fold the towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145958",
+    "video_path": "franka_gello_data/put_the_candy_on_the_cloth/20251121_145958/wrist_view.mp4",
+    "task": "Put the candy on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145958",
+    "video_path": "franka_gello_data/put_the_candy_on_the_cloth/20251121_145958/shoulder_view.mp4",
+    "task": "Put the candy on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-150015",
+    "video_path": "franka_gello_data/put_the_candy_on_the_cloth/20251121_150015/wrist_view.mp4",
+    "task": "Put the candy on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-150015",
+    "video_path": "franka_gello_data/put_the_candy_on_the_cloth/20251121_150015/shoulder_view.mp4",
+    "task": "Put the candy on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145935",
+    "video_path": "franka_gello_data/put_the_candy_on_the_cloth/20251121_145935/wrist_view.mp4",
+    "task": "Put the candy on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-145935",
+    "video_path": "franka_gello_data/put_the_candy_on_the_cloth/20251121_145935/shoulder_view.mp4",
+    "task": "Put the candy on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-221602",
+    "video_path": "franka_gello_data/flatten_the_towel/20251120_221602/wrist_view.mp4",
+    "task": "Flatten the towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-221602",
+    "video_path": "franka_gello_data/flatten_the_towel/20251120_221602/shoulder_view.mp4",
+    "task": "Flatten the towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-161937",
+    "video_path": "franka_gello_data/close_the_box/20251120_161937/wrist_view.mp4",
+    "task": "Close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-161937",
+    "video_path": "franka_gello_data/close_the_box/20251120_161937/shoulder_view.mp4",
+    "task": "Close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-162024",
+    "video_path": "franka_gello_data/close_the_box/20251120_162024/wrist_view.mp4",
+    "task": "Close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-162024",
+    "video_path": "franka_gello_data/close_the_box/20251120_162024/shoulder_view.mp4",
+    "task": "Close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-161959",
+    "video_path": "franka_gello_data/close_the_box/20251120_161959/wrist_view.mp4",
+    "task": "Close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-161959",
+    "video_path": "franka_gello_data/close_the_box/20251120_161959/shoulder_view.mp4",
+    "task": "Close the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103043",
+    "video_path": "franka_gello_data/put_the_candy_into_the_cup/20251121_103043/wrist_view.mp4",
+    "task": "Put the candy into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103043",
+    "video_path": "franka_gello_data/put_the_candy_into_the_cup/20251121_103043/shoulder_view.mp4",
+    "task": "Put the candy into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103209",
+    "video_path": "franka_gello_data/put_the_candy_into_the_cup/20251121_103209/wrist_view.mp4",
+    "task": "Put the candy into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103209",
+    "video_path": "franka_gello_data/put_the_candy_into_the_cup/20251121_103209/shoulder_view.mp4",
+    "task": "Put the candy into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103140",
+    "video_path": "franka_gello_data/put_the_candy_into_the_cup/20251121_103140/wrist_view.mp4",
+    "task": "Put the candy into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103140",
+    "video_path": "franka_gello_data/put_the_candy_into_the_cup/20251121_103140/shoulder_view.mp4",
+    "task": "Put the candy into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103233",
+    "video_path": "franka_gello_data/put_the_candy_into_the_cup/20251121_103233/wrist_view.mp4",
+    "task": "Put the candy into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-103233",
+    "video_path": "franka_gello_data/put_the_candy_into_the_cup/20251121_103233/shoulder_view.mp4",
+    "task": "Put the candy into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-140823",
+    "video_path": "franka_gello_data/put_the_banana_on_the_cloth/20251121_140823/wrist_view.mp4",
+    "task": "Put the banana on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-140823",
+    "video_path": "franka_gello_data/put_the_banana_on_the_cloth/20251121_140823/shoulder_view.mp4",
+    "task": "Put the banana on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-140804",
+    "video_path": "franka_gello_data/put_the_banana_on_the_cloth/20251121_140804/wrist_view.mp4",
+    "task": "Put the banana on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-140804",
+    "video_path": "franka_gello_data/put_the_banana_on_the_cloth/20251121_140804/shoulder_view.mp4",
+    "task": "Put the banana on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-140843",
+    "video_path": "franka_gello_data/put_the_banana_on_the_cloth/20251121_140843/wrist_view.mp4",
+    "task": "Put the banana on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-140843",
+    "video_path": "franka_gello_data/put_the_banana_on_the_cloth/20251121_140843/shoulder_view.mp4",
+    "task": "Put the banana on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171844",
+    "video_path": "franka_gello_data/put_marker_into_holder/20251120_171844/wrist_view.mp4",
+    "task": "Put marker into holder.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171844",
+    "video_path": "franka_gello_data/put_marker_into_holder/20251120_171844/shoulder_view.mp4",
+    "task": "Put marker into holder.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171715",
+    "video_path": "franka_gello_data/put_marker_into_holder/20251120_171715/wrist_view.mp4",
+    "task": "Put marker into holder.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171715",
+    "video_path": "franka_gello_data/put_marker_into_holder/20251120_171715/shoulder_view.mp4",
+    "task": "Put marker into holder.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171912",
+    "video_path": "franka_gello_data/put_marker_into_holder/20251120_171912/wrist_view.mp4",
+    "task": "Put marker into holder.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-171912",
+    "video_path": "franka_gello_data/put_marker_into_holder/20251120_171912/shoulder_view.mp4",
+    "task": "Put marker into holder.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142057",
+    "video_path": "franka_gello_data/put_the_can_into_the_cup/20251121_142057/wrist_view.mp4",
+    "task": "Put the can into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142057",
+    "video_path": "franka_gello_data/put_the_can_into_the_cup/20251121_142057/shoulder_view.mp4",
+    "task": "Put the can into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142016",
+    "video_path": "franka_gello_data/put_the_can_into_the_cup/20251121_142016/wrist_view.mp4",
+    "task": "Put the can into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142016",
+    "video_path": "franka_gello_data/put_the_can_into_the_cup/20251121_142016/shoulder_view.mp4",
+    "task": "Put the can into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142036",
+    "video_path": "franka_gello_data/put_the_can_into_the_cup/20251121_142036/wrist_view.mp4",
+    "task": "Put the can into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-142036",
+    "video_path": "franka_gello_data/put_the_can_into_the_cup/20251121_142036/shoulder_view.mp4",
+    "task": "Put the can into the cup.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-164858",
+    "video_path": "franka_gello_data/built_a_pyramid_with_cubes/20251120_164858/wrist_view.mp4",
+    "task": "Built a pyramid with cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-164858",
+    "video_path": "franka_gello_data/built_a_pyramid_with_cubes/20251120_164858/shoulder_view.mp4",
+    "task": "Built a pyramid with cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-164751",
+    "video_path": "franka_gello_data/built_a_pyramid_with_cubes/20251120_164751/wrist_view.mp4",
+    "task": "Built a pyramid with cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-164751",
+    "video_path": "franka_gello_data/built_a_pyramid_with_cubes/20251120_164751/shoulder_view.mp4",
+    "task": "Built a pyramid with cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165752",
+    "video_path": "franka_gello_data/clean_the_table/20251120_165752/wrist_view.mp4",
+    "task": "Clean the table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165752",
+    "video_path": "franka_gello_data/clean_the_table/20251120_165752/shoulder_view.mp4",
+    "task": "Clean the table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165917",
+    "video_path": "franka_gello_data/clean_the_table/20251120_165917/wrist_view.mp4",
+    "task": "Clean the table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-165917",
+    "video_path": "franka_gello_data/clean_the_table/20251120_165917/shoulder_view.mp4",
+    "task": "Clean the table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-170001",
+    "video_path": "franka_gello_data/clean_the_table/20251120_170001/wrist_view.mp4",
+    "task": "Clean the table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-170001",
+    "video_path": "franka_gello_data/clean_the_table/20251120_170001/shoulder_view.mp4",
+    "task": "Clean the table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191100",
+    "video_path": "franka_gello_data/pack_the_snacks_into_the_box/20251120_191100/wrist_view.mp4",
+    "task": "Pack the snacks into the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191100",
+    "video_path": "franka_gello_data/pack_the_snacks_into_the_box/20251120_191100/shoulder_view.mp4",
+    "task": "Pack the snacks into the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191209",
+    "video_path": "franka_gello_data/pack_the_snacks_into_the_box/20251120_191209/wrist_view.mp4",
+    "task": "Pack the snacks into the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191209",
+    "video_path": "franka_gello_data/pack_the_snacks_into_the_box/20251120_191209/shoulder_view.mp4",
+    "task": "Pack the snacks into the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191312",
+    "video_path": "franka_gello_data/pack_the_snacks_into_the_box/20251120_191312/wrist_view.mp4",
+    "task": "Pack the snacks into the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251120-191312",
+    "video_path": "franka_gello_data/pack_the_snacks_into_the_box/20251120_191312/shoulder_view.mp4",
+    "task": "Pack the snacks into the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-141922",
+    "video_path": "franka_gello_data/put_the_can_on_the_cloth/20251121_141922/wrist_view.mp4",
+    "task": "Put the can on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-141922",
+    "video_path": "franka_gello_data/put_the_can_on_the_cloth/20251121_141922/shoulder_view.mp4",
+    "task": "Put the can on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-141837",
+    "video_path": "franka_gello_data/put_the_can_on_the_cloth/20251121_141837/wrist_view.mp4",
+    "task": "Put the can on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-141837",
+    "video_path": "franka_gello_data/put_the_can_on_the_cloth/20251121_141837/shoulder_view.mp4",
+    "task": "Put the can on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-141817",
+    "video_path": "franka_gello_data/put_the_can_on_the_cloth/20251121_141817/wrist_view.mp4",
+    "task": "Put the can on the cloth.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "20251121-141817",
+    "video_path": "franka_gello_data/put_the_can_on_the_cloth/20251121_141817/shoulder_view.mp4",
+    "task": "Put the can on the cloth.",
+    "duration_seconds": null
+  }
+]

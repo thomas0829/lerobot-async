@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeRobot Video Recordings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #030712 0%, #0f172a 45%, #1e1b4b 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.92);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(2, 6, 23, 0.75), 0 0 0 1px rgba(148, 163, 184, 0.25);
+            margin-bottom: 30px;
+            border: 2px solid rgba(96, 165, 250, 0.45);
+        }
+
+        h1 {
+            color: #f8fafc;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 45%, #7c3aed 100%);
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(15, 118, 255, 0.35);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.85;
+        }
+
+        .filters {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(2, 6, 23, 0.7), 0 0 0 1px rgba(148, 163, 184, 0.2);
+            margin-bottom: 30px;
+            border: 2px solid rgba(96, 165, 250, 0.35);
+        }
+
+        .filter-section {
+            margin-bottom: 15px;
+        }
+
+        .filter-label {
+            font-weight: bold;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-checkbox {
+            display: none;
+        }
+
+        .filter-tag {
+            padding: 8px 16px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .filter-checkbox:checked + .filter-tag {
+            background: linear-gradient(135deg, #f97316 0%, #fb7185 100%);
+            color: #0f172a;
+            border-color: #f97316;
+            box-shadow: 0 8px 16px rgba(249, 115, 22, 0.45);
+        }
+
+        .filter-tag:hover {
+            border-color: #f97316;
+            transform: translateY(-1px);
+        }
+
+        .view-button {
+            padding: 8px 20px;
+            background: #1f2937;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .view-button:hover {
+            background: #111827;
+            border-color: #94a3b8;
+        }
+
+        .view-button.active {
+            background: linear-gradient(135deg, #f97316 0%, #fb7185 100%);
+            color: #0f172a;
+            border-color: #f97316;
+        }
+
+        .task-group {
+            margin-bottom: 40px;
+        }
+
+        .task-group-header {
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            color: #f8fafc;
+            padding: 15px 25px;
+            border-radius: 12px 12px 0 0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .task-group-content {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 20px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.08);
+        }
+
+        .task-group-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .recordings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .recording-card {
+            background: rgba(15, 23, 42, 0.88);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 45px rgba(2, 6, 23, 0.7);
+            border: 2px solid rgba(96, 165, 250, 0.45);
+            box-shadow: 0 25px 45px rgba(2, 6, 23, 0.7), 0 0 0 1px rgba(148, 163, 184, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .recording-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 65px rgba(2, 6, 23, 0.85), 0 0 0 1px rgba(59, 130, 246, 0.4);
+            border-color: rgba(59, 130, 246, 0.75);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        .recording-info {
+            padding: 20px;
+        }
+
+        .task-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #f8fafc;
+            margin-bottom: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: #94a3b8;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .success-rate-editor {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .success-rate-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .success-rate-input label {
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .success-rate-input input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #1f2937;
+            border-radius: 8px;
+            font-size: 1em;
+            background: #0b1120;
+            color: #f1f5f9;
+        }
+
+        .success-rate-input input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+        }
+
+        .save-button {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+            color: #041421;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 25px rgba(6, 182, 212, 0.45);
+        }
+
+        .save-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px rgba(6, 182, 212, 0.55);
+        }
+
+        .save-button:active {
+            transform: translateY(0);
+        }
+
+        .timestamp {
+            color: #94a3b8;
+            font-size: 0.85em;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(15, 23, 42, 0.88);
+            border-radius: 16px;
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.08);
+        }
+
+        .no-results h2 {
+            margin-bottom: 10px;
+            color: #f1f5f9;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: linear-gradient(135deg, #f97316 0%, #fb7185 100%);
+            color: #0f172a;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-top: 5px;
+            box-shadow: 0 6px 12px rgba(249, 115, 22, 0.4);
+        }
+
+        .success-rate-display {
+            font-weight: bold;
+            color: #2dd4bf;
+        }
+
+        .success-rate-display.error {
+            color: #f87171;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 20px;
+        }
+        
+        .pagination-button {
+            padding: 10px 20px;
+            background: rgba(15, 23, 42, 0.9);
+            color: #e2e8f0;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination-button:hover:not(:disabled) {
+            background: rgba(14, 165, 233, 0.2);
+            border-color: rgba(96, 165, 250, 0.6);
+            transform: translateY(-1px);
+        }
+        
+        .pagination-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .pagination-button.active {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: #f8fafc;
+            border-color: #0ea5e9;
+        }
+        
+        .pagination-info {
+            color: #94a3b8;
+            font-size: 0.9em;
+            margin: 0 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LeRobot Video Recordings</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalVideos">0</div>
+                    <div class="stat-label">Total Recordings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div class="stat-label">Unique Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="annotatedCount">0</div>
+                    <div class="stat-label">Annotated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgSuccessRate">-</div>
+                    <div class="stat-label">Avg Success Rate</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="filters">
+            <div class="filter-section">
+                <label class="filter-label">View Mode:</label>
+                <div class="filter-options">
+                    <button id="viewAll" class="view-button active" onclick="setViewMode('all')">All Videos</button>
+                    <button id="viewGrouped" class="view-button" onclick="setViewMode('grouped')">Grouped by Task</button>
+                </div>
+            </div>
+            <div class="filter-section">
+                <label class="filter-label">Filter by Task:</label>
+                <div class="filter-options" id="taskFilters"></div>
+            </div>
+        </div>
+
+        <div class="recordings-grid" id="recordingsGrid"></div>
+        
+        <div class="pagination" id="pagination" style="display: none;"></div>
+    </div>
+
+    <script>
+        let allRecordings = [];
+        let selectedTasks = new Set();
+        let viewMode = 'all'; // 'all' or 'grouped'
+        let currentPage = 1;
+        const itemsPerPage = 20;
+
+        // Load saved state from localStorage
+        function loadSavedState() {
+            const savedViewMode = localStorage.getItem('viewMode');
+            if (savedViewMode) {
+                viewMode = savedViewMode;
+            }
+            
+            const savedTasks = localStorage.getItem('selectedTasks');
+            if (savedTasks) {
+                selectedTasks = new Set(JSON.parse(savedTasks));
+            }
+        }
+
+        // Set view mode
+        function setViewMode(mode) {
+            viewMode = mode;
+            localStorage.setItem('viewMode', mode);
+            document.getElementById('viewAll').classList.toggle('active', mode === 'all');
+            document.getElementById('viewGrouped').classList.toggle('active', mode === 'grouped');
+            currentPage = 1;
+            renderRecordings();
+        }
+
+        // Load recordings from JSON
+        async function loadRecordings() {
+            try {
+                // Load saved state first
+                loadSavedState();
+                
+                // Add timestamp to force cache bypass
+                const response = await fetch(`recordings.json?t=${Date.now()}`);
+                allRecordings = await response.json();
+                
+                // Clean up selectedTasks - remove any tasks that no longer exist
+                const currentTasks = new Set(allRecordings.map(r => r.task).filter(t => t));
+                const tasksToRemove = [];
+                selectedTasks.forEach(task => {
+                    if (!currentTasks.has(task)) {
+                        tasksToRemove.push(task);
+                    }
+                });
+                tasksToRemove.forEach(task => selectedTasks.delete(task));
+                
+                // Save cleaned state
+                if (tasksToRemove.length > 0) {
+                    localStorage.setItem('selectedTasks', JSON.stringify([...selectedTasks]));
+                }
+                
+                updateStats();
+                createTaskFilters();
+                
+                // Restore view mode buttons
+                document.getElementById('viewAll').classList.toggle('active', viewMode === 'all');
+                document.getElementById('viewGrouped').classList.toggle('active', viewMode === 'grouped');
+                
+                renderRecordings();
+            } catch (error) {
+                console.error('Error loading recordings:', error);
+                document.getElementById('recordingsGrid').innerHTML = 
+                    '<div class="no-results"><h2>No recordings found</h2><p>Start recording to see videos here!</p></div>';
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalVideos = allRecordings.length;
+            const uniqueTasks = new Set(allRecordings.map(r => r.task)).size;
+            const recordingsWithRate = allRecordings.filter(r => r.estimated_success_rate !== null);
+            const annotatedCount = recordingsWithRate.length;
+            const avgRate = recordingsWithRate.length > 0
+                ? (recordingsWithRate.reduce((sum, r) => sum + r.estimated_success_rate, 0) / recordingsWithRate.length).toFixed(1)
+                : '-';
+
+            document.getElementById('totalVideos').textContent = totalVideos;
+            document.getElementById('totalTasks').textContent = uniqueTasks;
+            document.getElementById('annotatedCount').textContent = annotatedCount;
+            document.getElementById('avgSuccessRate').textContent = avgRate === '-' ? '-' : avgRate + '%';
+        }
+
+        // Create task filter checkboxes
+        function createTaskFilters() {
+            const tasks = [...new Set(allRecordings.map(r => r.task))].filter(t => t);
+            const filtersContainer = document.getElementById('taskFilters');
+            
+            if (tasks.length === 0) {
+                filtersContainer.innerHTML = '<span style="color: #999;">No tasks available</span>';
+                return;
+            }
+
+            tasks.forEach((task, index) => {
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.id = `task-${index}`;
+                checkbox.className = 'filter-checkbox';
+                checkbox.value = task;
+                checkbox.checked = selectedTasks.has(task);
+                checkbox.addEventListener('change', handleFilterChange);
+
+                const label = document.createElement('label');
+                label.htmlFor = `task-${index}`;
+                label.className = 'filter-tag';
+                label.textContent = task || 'Unknown Task';
+
+                filtersContainer.appendChild(checkbox);
+                filtersContainer.appendChild(label);
+            });
+        }
+
+        // Handle filter changes
+        function handleFilterChange(e) {
+            const allTasks = [...new Set(allRecordings.map(r => r.task))].filter(t => t);
+            
+            if (e.target.checked) {
+                selectedTasks.add(e.target.value);
+                
+                // If all tasks are now selected, uncheck all instead
+                if (selectedTasks.size === allTasks.length) {
+                    selectedTasks.clear();
+                    document.querySelectorAll('.filter-checkbox').forEach(cb => cb.checked = false);
+                }
+            } else {
+                selectedTasks.delete(e.target.value);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('selectedTasks', JSON.stringify([...selectedTasks]));
+            
+            // Reset pagination
+            currentPage = 1;
+            
+            renderRecordings();
+        }
+
+        // Render recordings
+        function renderRecordings() {
+            const grid = document.getElementById('recordingsGrid');
+            
+            // Filter recordings
+            const filtered = selectedTasks.size === 0 
+                ? allRecordings 
+                : allRecordings.filter(r => selectedTasks.has(r.task));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-results"><h2>No recordings match filters</h2><p>Try adjusting your filters</p></div>';
+                return;
+            }
+
+            // Sort: First by task (alphabetically), then within each task by success rate (high to low), then by timestamp (newest first)
+            filtered.sort((a, b) => {
+                // First sort by task
+                const taskA = a.task || 'Unknown Task';
+                const taskB = b.task || 'Unknown Task';
+                const taskCompare = taskA.localeCompare(taskB);
+                if (taskCompare !== 0) {
+                    return taskCompare;
+                }
+                
+                // Within same task, sort by success rate (high to low)
+                const rateA = a.estimated_success_rate !== null ? a.estimated_success_rate : -1;
+                const rateB = b.estimated_success_rate !== null ? b.estimated_success_rate : -1;
+                if (rateA !== rateB) {
+                    return rateB - rateA; // Higher success rate first
+                }
+                
+                // If both have no success rate or same rate, sort by timestamp (newest first)
+                return b.timestamp.localeCompare(a.timestamp);
+            });
+
+            if (viewMode === 'grouped') {
+                // Group by task
+                const groupedByTask = {};
+                filtered.forEach(recording => {
+                    const task = recording.task || 'Unknown Task';
+                    if (!groupedByTask[task]) {
+                        groupedByTask[task] = [];
+                    }
+                    groupedByTask[task].push(recording);
+                });
+
+                // Render grouped view
+                grid.innerHTML = Object.entries(groupedByTask).map(([task, recordings]) => `
+                    <div class="task-group">
+                        <div class="task-group-header">${task} (${recordings.length} videos)</div>
+                        <div class="task-group-content">
+                            <div class="task-group-grid">
+                                ${recordings.map((recording, index) => renderRecordingCard(recording, index)).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Initialize lazy loading for videos
+                initLazyLoading();
+            } else {
+                // Render flat list with pagination
+                const startIdx = (currentPage - 1) * itemsPerPage;
+                const endIdx = startIdx + itemsPerPage;
+                const visibleRecordings = filtered.slice(startIdx, endIdx);
+                
+                grid.innerHTML = visibleRecordings.map((recording, index) => renderRecordingCard(recording, index)).join('');
+                
+                // Initialize lazy loading for videos
+                initLazyLoading();
+                
+                // Render pagination controls
+                renderPagination(filtered.length);
+            }
+        }
+        
+        // Initialize lazy loading for videos
+        let videoObserver = null;
+        
+        function initLazyLoading() {
+            // Disconnect previous observer if exists
+            if (videoObserver) {
+                videoObserver.disconnect();
+            }
+            
+            // Create intersection observer
+            videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const video = entry.target;
+                        const source = video.querySelector('source');
+                        
+                        if (source && source.dataset.src) {
+                            // Load video
+                            source.src = source.dataset.src;
+                            video.load();
+                            video.preload = 'metadata';
+                            
+                            // Remove data-src to mark as loaded
+                            delete source.dataset.src;
+                            delete video.dataset.src;
+                            
+                            // Stop observing this video
+                            videoObserver.unobserve(video);
+                        }
+                    }
+                });
+            }, {
+                rootMargin: '200px' // Start loading 200px before entering viewport
+            });
+            
+            // Observe all lazy videos
+            document.querySelectorAll('video.lazy-video').forEach(video => {
+                if (video.dataset.src) {
+                    videoObserver.observe(video);
+                }
+            });
+        }
+
+        // Render pagination controls
+        function renderPagination(totalItems) {
+            const pagination = document.getElementById('pagination');
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            
+            if (totalPages <= 1) {
+                pagination.style.display = 'none';
+                return;
+            }
+            
+            pagination.style.display = 'flex';
+            
+            let html = '';
+            
+            // Previous button
+            html += `<button class="pagination-button" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>« Previous</button>`;
+            
+            // Page numbers
+            const maxVisiblePages = 7;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+            if (endPage - startPage < maxVisiblePages - 1) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+            if (startPage > 1) {
+                html += `<button class="pagination-button" onclick="goToPage(1)">1</button>`;
+                if (startPage > 2) {
+                    html += `<span class="pagination-info">...</span>`;
+                }
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button class="pagination-button ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    html += `<span class="pagination-info">...</span>`;
+                }
+                html += `<button class="pagination-button" onclick="goToPage(${totalPages})">${totalPages}</button>`;
+            }
+            
+            // Next button
+            html += `<button class="pagination-button" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next »</button>`;
+            
+            // Info
+            const startIdx = (currentPage - 1) * itemsPerPage + 1;
+            const endIdx = Math.min(currentPage * itemsPerPage, totalItems);
+            html += `<span class="pagination-info">${startIdx}-${endIdx} of ${totalItems}</span>`;
+            
+            pagination.innerHTML = html;
+        }
+        
+        // Go to specific page
+        function goToPage(page) {
+            const filtered = selectedTasks.size === 0 
+                ? allRecordings 
+                : allRecordings.filter(r => selectedTasks.has(r.task));
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            renderRecordings();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render individual recording card
+        function renderRecordingCard(recording, index) {
+            return `
+                <div class="recording-card">
+                    <div class="video-container">
+                        <video controls preload="none" data-src="${recording.video_path}" class="lazy-video">
+                            <source data-src="${recording.video_path}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="recording-info">
+                        <div class="task-name">${recording.task || 'Unknown Task'}</div>
+                        <div class="timestamp">${formatTimestamp(recording.timestamp)}</div>
+                        
+                        <div class="info-row">
+                            <span class="info-label">Duration:</span>
+                            <span>${recording.duration_seconds.toFixed(1)}s (${recording.frame_count} frames)</span>
+                        </div>
+                        
+                        ${recording.policy ? `
+                        <div class="info-row">
+                            <span class="info-label">Policy:</span>
+                            <span>${(() => {
+                                const path = recording.policy.toLowerCase();
+                                if (path.includes('act')) return 'ACT';
+                                if (path.includes('pi0')) return 'Pi0';
+                                if (path.includes('pi05')) return 'Pi0.5';
+                                if (path.includes('vqbet')) return 'VQ-BeT';
+                                if (path.includes('diffusion')) return 'Diffusion';
+                                if (path.includes('tdmpc')) return 'TD-MPC';
+                                return recording.policy.split('/').slice(-3, -1).join('/');
+                            })()}</span>
+                        </div>
+                        ` : ''}
+                        
+                        ${recording.robot_type ? `
+                        <div class="info-row">
+                            <span class="info-label">Robot:</span>
+                            <span class="badge">${(() => {
+                                const robotType = recording.robot_type.toLowerCase();
+                                if (robotType.includes('bi_so100') || robotType.includes('bimanual')) return 'SO-101 Bimanual';
+                                if (robotType.includes('so100')) return 'SO-100';
+                                if (robotType.includes('so101')) return 'SO-101';
+                                return recording.robot_type;
+                            })()}</span>
+                        </div>
+                        ` : ''}
+                        
+                        <div class="success-rate-editor">
+                            <div class="success-rate-input">
+                                <label>Success Rate:</label>
+                                <input 
+                                    type="number" 
+                                    min="0" 
+                                    max="100" 
+                                    step="0.1"
+                                    placeholder="0-100%" 
+                                    value=""
+                                    id="rate-${recording.timestamp}"
+                                >
+                                <button class="save-button" onclick="saveSuccessRate('${recording.timestamp}')">Save</button>
+                            </div>
+                            <div id="rate-display-${recording.timestamp}" style="margin-top: 8px; text-align: right;">
+                                ${recording.estimated_success_rate !== null ? `
+                                    <span class="success-rate-display" onclick="editSuccessRate('${recording.timestamp}', ${recording.estimated_success_rate})" style="cursor: pointer;">
+                                        ${recording.estimated_success_rate}%
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Format timestamp
+        function formatTimestamp(timestamp) {
+            // Format: "2025-11-17_10-53-29" -> "2025/11/17 10:53:29"
+            const parts = timestamp.split('_');
+            if (parts.length === 2) {
+                const date = parts[0].replace(/-/g, '/');
+                const time = parts[1].replace(/-/g, ':');
+                return `${date} ${time}`;
+            }
+            return timestamp;
+        }
+
+        // Get success rate color class
+        // Edit success rate (fill input with current value when clicked)
+        function editSuccessRate(timestamp, currentRate) {
+            const input = document.getElementById(`rate-${timestamp}`);
+            // Set current value in input
+            input.value = currentRate;
+            input.focus();
+        }
+        
+        // Save success rate
+        async function saveSuccessRate(timestamp) {
+            const input = document.getElementById(`rate-${timestamp}`);
+            const value = parseFloat(input.value);
+
+            if (isNaN(value) || value < 0 || value > 100) {
+                alert('Please enter a valid success rate between 0 and 100');
+                return;
+            }
+
+            // Find the recording in the original array and update it
+            const originalIndex = allRecordings.findIndex(r => r.timestamp === timestamp);
+            if (originalIndex === -1) {
+                alert('Recording not found');
+                return;
+            }
+            allRecordings[originalIndex].estimated_success_rate = value;
+
+            // Save to file
+            try {
+                const response = await fetch('/save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(allRecordings)
+                });
+
+                if (response.ok) {
+                    // Successfully saved - update stats and that specific card
+                    updateStats();
+                    
+                    // Update the display element for this specific card with clickable handler
+                    const displayElement = document.getElementById(`rate-display-${timestamp}`);
+                    displayElement.innerHTML = `
+                        <span class="success-rate-display" onclick="editSuccessRate('${timestamp}', ${value})" style="cursor: pointer;">
+                            ${value}%
+                        </span>
+                    `;
+                    
+                    // Clear input field
+                    input.value = '';
+                    
+                    // Reset input border to normal
+                    input.style.borderColor = '';
+                } else {
+                    // Save failed - show red indicator and alert
+                    input.style.borderColor = '#ef4444';
+                    alert('Failed to save. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error saving:', error);
+                // Save error - show red indicator and alert
+                input.style.borderColor = '#ef4444';
+                alert('Error saving success rate. Please check if server is running.');
+            }
+        }
+
+        // Alternative: Save using Python backend
+        async function saveToPython() {
+            try {
+                const response = await fetch('http://localhost:8000/save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(allRecordings)
+                });
+
+                if (response.ok) {
+                    updateStats();
+                    renderRecordings();
+                    alert('Success rate saved!');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Please start the server: python3 server.py');
+            }
+        }
+
+        // Initialize
+        loadRecordings();
+    </script>
+</body>
+</html>

@@ -167,6 +167,19 @@ wandb/
 data/
 outputs/
 
+# Video recordings - exclude subfolders but keep top-level files
+vid/*/
+!vid/*.html
+!vid/*.py
+!vid/*.json
+# Exclude large archive files
+vid/*.tar.xz
+# Exclude annotation scripts
+vid/annotation*.py
+vid/*annotation*.json
+vid/graph*.py
+vid/Generate*.py
+
 # Translations
 *.mo
 *.pot

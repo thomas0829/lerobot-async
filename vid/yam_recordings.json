@@ -1,0 +1,584 @@
+[
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/put_all_the_food_in_the_bin_except_pocky/000002/front_rgb.mp4",
+    "task": "Put all the food in the bin except pocky.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/put_all_the_food_in_the_bin_except_pocky/000001/front_rgb.mp4",
+    "task": "Put all the food in the bin except pocky.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/put_all_the_food_in_the_bin_except_pocky/000003/front_rgb.mp4",
+    "task": "Put all the food in the bin except pocky.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/put_all_the_food_in_the_bin_except_pocky/000004/front_rgb.mp4",
+    "task": "Put all the food in the bin except pocky.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/put_all_the_food_in_the_bin_except_pocky/000005/front_rgb.mp4",
+    "task": "Put all the food in the bin except pocky.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/group_the_cubes_by_color/000002/front_rgb.mp4",
+    "task": "Group the cubes by color.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/group_the_cubes_by_color/000001/front_rgb.mp4",
+    "task": "Group the cubes by color.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/group_the_cubes_by_color/000003/front_rgb.mp4",
+    "task": "Group the cubes by color.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/group_the_cubes_by_color/000004/front_rgb.mp4",
+    "task": "Group the cubes by color.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/group_the_cubes_by_color/000005/front_rgb.mp4",
+    "task": "Group the cubes by color.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/push_the_button/000002/front_rgb.mp4",
+    "task": "Push the button.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/push_the_button/000001/front_rgb.mp4",
+    "task": "Push the button.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/push_the_button/000003/front_rgb.mp4",
+    "task": "Push the button.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/push_the_button/000004/front_rgb.mp4",
+    "task": "Push the button.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/push_the_button/000005/front_rgb.mp4",
+    "task": "Push the button.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/stack_the_plates/000002/front_rgb.mp4",
+    "task": "Stack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/stack_the_plates/000001/front_rgb.mp4",
+    "task": "Stack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/stack_the_plates/000003/front_rgb.mp4",
+    "task": "Stack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/stack_the_plates/000004/front_rgb.mp4",
+    "task": "Stack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/stack_the_plates/000005/front_rgb.mp4",
+    "task": "Stack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/remove_the_cap/000002/front_rgb.mp4",
+    "task": "Remove the cap.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/remove_the_cap/000001/front_rgb.mp4",
+    "task": "Remove the cap.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/remove_the_cap/000003/front_rgb.mp4",
+    "task": "Remove the cap.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/remove_the_cap/000004/front_rgb.mp4",
+    "task": "Remove the cap.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/remove_the_cap/000005/front_rgb.mp4",
+    "task": "Remove the cap.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/fold_towel/000002/front_rgb.mp4",
+    "task": "Fold towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/fold_towel/000001/front_rgb.mp4",
+    "task": "Fold towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/fold_towel/000003/front_rgb.mp4",
+    "task": "Fold towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/fold_towel/000004/front_rgb.mp4",
+    "task": "Fold towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/fold_towel/000005/front_rgb.mp4",
+    "task": "Fold towel.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/stack_the_cubes/000002/front_rgb.mp4",
+    "task": "Stack the cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/stack_the_cubes/000001/front_rgb.mp4",
+    "task": "Stack the cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/stack_the_cubes/000003/front_rgb.mp4",
+    "task": "Stack the cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/stack_the_cubes/000004/front_rgb.mp4",
+    "task": "Stack the cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/stack_the_cubes/000005/front_rgb.mp4",
+    "task": "Stack the cubes.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/cap_the_glue_stick/000002/front_rgb.mp4",
+    "task": "Cap the glue stick.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/cap_the_glue_stick/000001/front_rgb.mp4",
+    "task": "Cap the glue stick.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/open_the_box/000002/front_rgb.mp4",
+    "task": "Open the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/open_the_box/000001/front_rgb.mp4",
+    "task": "Open the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/open_the_box/000003/front_rgb.mp4",
+    "task": "Open the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/open_the_box/000004/front_rgb.mp4",
+    "task": "Open the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/open_the_box/000005/front_rgb.mp4",
+    "task": "Open the box.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/build_a_pyramid/000002/front_rgb.mp4",
+    "task": "Build a pyramid.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/build_a_pyramid/000001/front_rgb.mp4",
+    "task": "Build a pyramid.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/build_a_pyramid/000003/front_rgb.mp4",
+    "task": "Build a pyramid.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/build_a_pyramid/000004/front_rgb.mp4",
+    "task": "Build a pyramid.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/build_a_pyramid/000005/front_rgb.mp4",
+    "task": "Build a pyramid.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/take_out_the_chewing_gum/000002/front_rgb.mp4",
+    "task": "Take out the chewing gum.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/take_out_the_chewing_gum/000001/front_rgb.mp4",
+    "task": "Take out the chewing gum.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/take_out_the_chewing_gum/000003/front_rgb.mp4",
+    "task": "Take out the chewing gum.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/take_out_the_chewing_gum/000004/front_rgb.mp4",
+    "task": "Take out the chewing gum.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/take_out_the_chewing_gum/000005/front_rgb.mp4",
+    "task": "Take out the chewing gum.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/uncap_the_glue_stick/000002/front_rgb.mp4",
+    "task": "Uncap the glue stick.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/uncap_the_glue_stick/000001/front_rgb.mp4",
+    "task": "Uncap the glue stick.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/uncap_the_glue_stick/000003/front_rgb.mp4",
+    "task": "Uncap the glue stick.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/uncap_the_glue_stick/000004/front_rgb.mp4",
+    "task": "Uncap the glue stick.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/uncap_the_glue_stick/000005/front_rgb.mp4",
+    "task": "Uncap the glue stick.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/unstack_the_plates/000002/front_rgb.mp4",
+    "task": "Unstack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/unstack_the_plates/000001/front_rgb.mp4",
+    "task": "Unstack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/unstack_the_plates/000003/front_rgb.mp4",
+    "task": "Unstack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/unstack_the_plates/000004/front_rgb.mp4",
+    "task": "Unstack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/unstack_the_plates/000005/front_rgb.mp4",
+    "task": "Unstack the plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/put_the_pocky_in_the_bin/000002/front_rgb.mp4",
+    "task": "Put the pocky in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/put_the_pocky_in_the_bin/000001/front_rgb.mp4",
+    "task": "Put the pocky in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/put_the_pocky_in_the_bin/000003/front_rgb.mp4",
+    "task": "Put the pocky in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/put_the_pocky_in_the_bin/000004/front_rgb.mp4",
+    "task": "Put the pocky in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/put_the_pocky_in_the_bin/000005/front_rgb.mp4",
+    "task": "Put the pocky in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/stack_plates/000002/front_rgb.mp4",
+    "task": "Stack plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/stack_plates/000001/front_rgb.mp4",
+    "task": "Stack plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/stack_plates/000003/front_rgb.mp4",
+    "task": "Stack plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/stack_plates/000004/front_rgb.mp4",
+    "task": "Stack plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/stack_plates/000005/front_rgb.mp4",
+    "task": "Stack plates.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/make_the_screw_points_to_the_glue/000002/front_rgb.mp4",
+    "task": "Make the screw points to the glue.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/make_the_screw_points_to_the_glue/000001/front_rgb.mp4",
+    "task": "Make the screw points to the glue.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/make_the_screw_points_to_the_glue/000003/front_rgb.mp4",
+    "task": "Make the screw points to the glue.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/make_the_screw_points_to_the_glue/000004/front_rgb.mp4",
+    "task": "Make the screw points to the glue.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/make_the_screw_points_to_the_glue/000005/front_rgb.mp4",
+    "task": "Make the screw points to the glue.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/align_the_cubes_horizontally/000002/front_rgb.mp4",
+    "task": "Align the cubes horizontally.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/align_the_cubes_horizontally/000001/front_rgb.mp4",
+    "task": "Align the cubes horizontally.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/align_the_cubes_horizontally/000003/front_rgb.mp4",
+    "task": "Align the cubes horizontally.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/align_the_cubes_horizontally/000004/front_rgb.mp4",
+    "task": "Align the cubes horizontally.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/align_the_cubes_horizontally/000005/front_rgb.mp4",
+    "task": "Align the cubes horizontally.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/put_the_cheese_and_frozen_food_in_the_bin/000002/front_rgb.mp4",
+    "task": "Put the cheese and frozen food in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/put_the_cheese_and_frozen_food_in_the_bin/000001/front_rgb.mp4",
+    "task": "Put the cheese and frozen food in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/put_the_cheese_and_frozen_food_in_the_bin/000003/front_rgb.mp4",
+    "task": "Put the cheese and frozen food in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/put_the_cheese_and_frozen_food_in_the_bin/000004/front_rgb.mp4",
+    "task": "Put the cheese and frozen food in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/put_the_cheese_and_frozen_food_in_the_bin/000005/front_rgb.mp4",
+    "task": "Put the cheese and frozen food in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/put_the_fruits_in_the_bin/000002/front_rgb.mp4",
+    "task": "Put the fruits in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/put_the_fruits_in_the_bin/000001/front_rgb.mp4",
+    "task": "Put the fruits in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/put_the_fruits_in_the_bin/000003/front_rgb.mp4",
+    "task": "Put the fruits in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/put_the_fruits_in_the_bin/000004/front_rgb.mp4",
+    "task": "Put the fruits in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/put_the_fruits_in_the_bin/000005/front_rgb.mp4",
+    "task": "Put the fruits in the bin.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000002",
+    "video_path": "YAM/set_table/000002/front_rgb.mp4",
+    "task": "Set table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000001",
+    "video_path": "YAM/set_table/000001/front_rgb.mp4",
+    "task": "Set table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000003",
+    "video_path": "YAM/set_table/000003/front_rgb.mp4",
+    "task": "Set table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000004",
+    "video_path": "YAM/set_table/000004/front_rgb.mp4",
+    "task": "Set table.",
+    "duration_seconds": null
+  },
+  {
+    "timestamp": "000005",
+    "video_path": "YAM/set_table/000005/front_rgb.mp4",
+    "task": "Set table.",
+    "duration_seconds": null
+  }
+]

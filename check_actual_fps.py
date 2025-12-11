@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-檢查實際錄製時的timestamp和真實fps
+Check actual recording timestamps and real FPS
 """
 import json
 from pathlib import Path
@@ -9,24 +9,24 @@ import numpy as np
 from collections import defaultdict
 
 def analyze_timestamps(dataset_path):
-    """分析parquet數據中的timestamps"""
+    """Analyze timestamps in parquet data"""
     dataset_path = Path(dataset_path)
     
-    # 讀取data
+    # Read data
     data_dir = dataset_path / "data"
     parquet_files = list(data_dir.glob("*.parquet"))
     
-    # 如果沒找到，嘗試在chunk目錄中找
+    # If not found, try to find in chunk directories
     if not parquet_files:
         parquet_files = list(data_dir.glob("chunk-*/*.parquet"))
     
     if not parquet_files:
-        print("找不到parquet文件")
+        print("Cannot find parquet files")
         return
     
-    print(f"找到 {len(parquet_files)} 個parquet文件")
+    print(f"Found {len(parquet_files)} parquet files")
     
-    # 讀取所有數據
+    # Read all data
     all_episodes = defaultdict(list)
     total_rows = 0
     columns = None
@@ -36,7 +36,7 @@ def analyze_timestamps(dataset_path):
         if columns is None:
             columns = table.column_names
         
-        # 提取需要的列
+        # Extract required columns
         episode_indices = table['episode_index'].to_pylist()
         timestamps = table['timestamp'].to_pylist()
         
@@ -44,15 +44,15 @@ def analyze_timestamps(dataset_path):
             all_episodes[ep_idx].append(ts)
             total_rows += 1
     
-    print(f"\n總共有 {total_rows} 條數據")
+    print(f"\nTotal {total_rows} data rows")
     print(f"Columns: {columns}")
     
-    # 按episode分組
+    # Group by episode
     episodes = df.groupby('episode_index')
     
-    print(f"\n分析每個episode的實際FPS:")
+    print(f"\nAnalyzing actual FPS for each episode:")
     print("="*80)
-    print(f"{'Ep':>3} | {'幀數':>6} | {'開始時間':>10} | {'結束時間':>10} | {'時長(秒)':>9} | {'實際FPS':>8} | {'目標FPS':>8}")
+    print(f"{'Ep':>3} | {'Frames':>6} | {'Start':>10} | {'End':>10} | {'Duration(s)':>11} | {'ActualFPS':>9} | {'TargetFPS':>9}")
     print("-"*80)
     
     results = []
@@ -70,7 +70,7 @@ def analyze_timestamps(dataset_path):
         else:
             actual_fps = 0
         
-        # 計算幀間隔
+        # Calculate frame intervals
         if len(timestamps) > 1:
             intervals = np.diff(timestamps)
             avg_interval = np.mean(intervals)
@@ -101,53 +101,53 @@ def analyze_timestamps(dataset_path):
     
     print("="*80)
     
-    # 整體統計
+    # Overall statistics
     results_df = pd.DataFrame(results)
     
-    print(f"\n整體統計:")
-    print(f"  實際FPS:")
-    print(f"    - 平均: {results_df['actual_fps'].mean():.2f}")
-    print(f"    - 標準差: {results_df['actual_fps'].std():.2f}")
-    print(f"    - 最小: {results_df['actual_fps'].min():.2f} (Episode {results_df['actual_fps'].idxmin()})")
-    print(f"    - 最大: {results_df['actual_fps'].max():.2f} (Episode {results_df['actual_fps'].idxmax()})")
+    print(f"\nOverall Statistics:")
+    print(f"  Actual FPS:")
+    print(f"    - Average: {results_df['actual_fps'].mean():.2f}")
+    print(f"    - Std Dev: {results_df['actual_fps'].std():.2f}")
+    print(f"    - Min: {results_df['actual_fps'].min():.2f} (Episode {results_df['actual_fps'].idxmin()})")
+    print(f"    - Max: {results_df['actual_fps'].max():.2f} (Episode {results_df['actual_fps'].idxmax()})")
     
-    print(f"\n  幀間隔 (秒):")
-    print(f"    - 平均: {results_df['avg_interval'].mean():.4f}")
-    print(f"    - 標準差的平均: {results_df['std_interval'].mean():.4f}")
+    print(f"\n  Frame Intervals (seconds):")
+    print(f"    - Average: {results_df['avg_interval'].mean():.4f}")
+    print(f"    - Avg Std Dev: {results_df['std_interval'].mean():.4f}")
     
-    # 檢查異常
-    print(f"\n⚠️  異常檢測:")
+    # Check anomalies
+    print(f"\n⚠️  Anomaly Detection:")
     low_fps_episodes = results_df[results_df['actual_fps'] < 25]
     if len(low_fps_episodes) > 0:
-        print(f"  有 {len(low_fps_episodes)} 個episode的FPS低於25:")
+        print(f"  {len(low_fps_episodes)} episodes with FPS below 25:")
         for idx, row in low_fps_episodes.iterrows():
             print(f"    Episode {row['episode']}: {row['actual_fps']:.2f} fps")
     else:
-        print(f"  ✅ 所有episode的FPS都正常 (>=25 fps)")
+        print(f"  ✅ All episodes have normal FPS (>=25 fps)")
     
     high_std_episodes = results_df[results_df['std_interval'] > 0.01]
     if len(high_std_episodes) > 0:
-        print(f"\n  有 {len(high_std_episodes)} 個episode的幀間隔不穩定 (標準差>0.01秒):")
+        print(f"\n  {len(high_std_episodes)} episodes with unstable frame intervals (std>0.01s):")
         for idx, row in high_std_episodes.iterrows():
-            print(f"    Episode {row['episode']}: std={row['std_interval']:.4f}秒 "
-                  f"(最小間隔={row['min_interval']:.4f}, 最大間隔={row['max_interval']:.4f})")
+            print(f"    Episode {row['episode']}: std={row['std_interval']:.4f}s "
+                  f"(min={row['min_interval']:.4f}, max={row['max_interval']:.4f})")
     else:
-        print(f"  ✅ 所有episode的幀間隔都很穩定")
+        print(f"  ✅ All episodes have stable frame intervals")
     
-    # 趨勢分析
-    print(f"\n📉 FPS趨勢分析:")
+    # Trend analysis
+    print(f"\n📉 FPS Trend Analysis:")
     first_10_fps = results_df.iloc[:10]['actual_fps'].mean()
     last_10_fps = results_df.iloc[-10:]['actual_fps'].mean()
     fps_change = ((last_10_fps - first_10_fps) / first_10_fps) * 100
     
-    print(f"  前10個episodes平均FPS: {first_10_fps:.2f}")
-    print(f"  後10個episodes平均FPS: {last_10_fps:.2f}")
-    print(f"  FPS變化: {fps_change:+.1f}%")
+    print(f"  First 10 episodes avg FPS: {first_10_fps:.2f}")
+    print(f"  Last 10 episodes avg FPS: {last_10_fps:.2f}")
+    print(f"  FPS change: {fps_change:+.1f}%")
     
     if abs(fps_change) > 5:
-        print(f"\n  ⚠️ FPS有明顯變化！")
+        print(f"\n  ⚠️ Significant FPS change detected!")
     else:
-        print(f"\n  ✅ FPS保持穩定")
+        print(f"\n  ✅ FPS remains stable")
 
 if __name__ == "__main__":
     import sys
@@ -158,6 +158,6 @@ if __name__ == "__main__":
         dataset_path = sys.argv[1]
     else:
         dataset_path = str(default_path)
-        print(f"使用默認數據集路徑: {dataset_path}\n")
+        print(f"Using default dataset path: {dataset_path}\n")
     
     analyze_timestamps(dataset_path)

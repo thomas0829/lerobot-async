@@ -58,6 +58,7 @@ python -m lerobot.record \
 """
 
 import logging
+import signal
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -110,6 +111,7 @@ from lerobot.utils.utils import (
     init_logging,
     log_say,
 )
+from lerobot.utils.video_recorder import VideoRecorder
 from lerobot.utils.visualization_utils import _init_rerun, log_rerun_data
 import sys
 import time
@@ -246,6 +248,12 @@ class RecordConfig:
     display_data: bool = False
     # Use vocal synthesis to read events.
     play_sounds: bool = True
+    # Enable video recording (separate from dataset recording)
+    rec: bool = False
+    # Maximum recording steps (frames)
+    max_rec_steps: int = 1000
+    # Video output directory
+    rec_dir: str = "vid"
 
     def __post_init__(self):
         # HACK: We parse again the cli args here to get the pretrained path if there was one.
@@ -264,7 +272,6 @@ class RecordConfig:
         return ["policy"]
 
 
-@safe_stop_image_writer
 def record_loop(
     robot: Robot,
     events: dict,
@@ -278,6 +285,7 @@ def record_loop(
     status_display: RecordingStatusDisplay | None = None,
     is_rerecord: bool = False,
     episode_index: int | None = None,
+    video_recorder: VideoRecorder | None = None,
 ):
     if dataset is not None and dataset.fps != fps:
         raise ValueError(f"The dataset fps should be equal to requested fps ({dataset.fps} != {fps}).")
@@ -321,6 +329,32 @@ def record_loop(
         observation = robot.get_observation()
         obs_time = time.perf_counter() - obs_start
         obs_times.append(obs_time)
+
+        # Record video frames if enabled
+        if video_recorder and video_recorder.is_recording:
+            frames = {}
+            # Extract all camera frames - check both formats
+            for obs_name, obs_value in observation.items():
+                # Standard format: observation.images.camera_name
+                if obs_name.startswith("observation.images."):
+                    cam_key = obs_name.replace("observation.images.", "")
+                    if hasattr(obs_value, 'numpy'):
+                        frames[cam_key] = obs_value.numpy()
+                    else:
+                        frames[cam_key] = obs_value
+                # Direct format: camera_name (like 'left', 'right', 'top')
+                elif hasattr(obs_value, 'shape') and len(obs_value.shape) == 3:
+                    if obs_value.shape[0] in [1, 3, 4] or obs_value.shape[2] in [1, 3, 4]:
+                        if hasattr(obs_value, 'numpy'):
+                            frames[obs_name] = obs_value.numpy()
+                        else:
+                            frames[obs_name] = obs_value
+            
+            # Record frames and check if max steps reached
+            if not video_recorder.record_frame(frames):
+                logging.info("Video recording stopped: max steps reached")
+                events["stop_recording"] = True
+                break
 
         if policy is not None or dataset is not None:
             observation_frame = build_dataset_frame(dataset.features, observation, prefix="observation")
@@ -406,6 +440,45 @@ def record(cfg: RecordConfig) -> LeRobotDataset:
     if cfg.display_data:
         _init_rerun(session_name="recording")
 
+    # Setup signal handler for graceful shutdown
+    video_recorder = None
+    robot = None
+    teleop = None
+    dataset = None
+    initial_position = None
+    
+    def signal_handler(sig, frame):
+        """Handle Ctrl+C gracefully by stopping recording and saving"""
+        logging.info("\nReceived interrupt signal (Ctrl+C), stopping gracefully...")
+        
+        # Stop video recorder if active
+        if video_recorder and video_recorder.is_recording:
+            logging.info("Stopping video recording...")
+            video_recorder.stop_recording()
+            video_recorder.save_summary()
+        
+        # Move robot to initial position
+        if robot and initial_position:
+            logging.info("Moving robot to initial position...")
+            try:
+                robot.send_action(initial_position)
+                time.sleep(2.0)
+                robot.disconnect()
+            except Exception as e:
+                logging.warning(f"Failed to move robot to initial position: {e}")
+        
+        # Disconnect teleop
+        if teleop:
+            try:
+                teleop.disconnect()
+            except Exception as e:
+                logging.warning(f"Failed to disconnect teleop: {e}")
+        
+        logging.info("Graceful shutdown complete")
+        exit(0)
+    
+    signal.signal(signal.SIGINT, signal_handler)
+
     robot = make_robot_from_config(cfg.robot)
     teleop = make_teleoperator_from_config(cfg.teleop) if cfg.teleop is not None else None
 
@@ -466,6 +539,11 @@ def record(cfg: RecordConfig) -> LeRobotDataset:
     if teleop is not None:
         teleop.connect()
 
+    # Save initial robot position to return to at end
+    initial_observation = robot.get_observation()
+    initial_position = {k: v for k, v in initial_observation.items() if 'observation.state' in k}
+    logging.info("Saved initial robot position")
+
     # Warm-up cameras to stabilize frame capture
     if len(robot.cameras) > 0:
         logging.info(f"Warming up {len(robot.cameras)} camera(s) for 5 seconds...")
@@ -477,10 +555,68 @@ def record(cfg: RecordConfig) -> LeRobotDataset:
             warmup_frames += 1
             time.sleep(1.0 / cfg.dataset.fps)
         logging.info(f"Camera warm-up complete! Read {warmup_frames} frames.")
+        
+        # Get one more observation to ensure images are available
+        _ = robot.get_observation()
 
     listener, events = init_keyboard_listener()
 
     status_display = RecordingStatusDisplay()
+
+    # Initialize video recorder if enabled
+    video_recorder = None
+    if cfg.rec:
+        metadata = {
+            "mode": "recording",
+            "dataset_repo_id": cfg.dataset.repo_id,
+            "task": cfg.dataset.single_task,
+            "robot_type": robot.name,
+            "fps": cfg.dataset.fps,
+        }
+        if cfg.policy:
+            metadata["policy_path"] = str(cfg.policy.pretrained_path) if hasattr(cfg.policy, 'pretrained_path') else "unknown"
+            metadata["policy_type"] = cfg.policy.type if hasattr(cfg.policy, 'type') else "unknown"
+        if cfg.teleop:
+            metadata["teleop_type"] = cfg.teleop.type
+        
+        video_recorder = VideoRecorder(
+            output_dir=cfg.rec_dir,
+            max_steps=cfg.max_rec_steps,
+            fps=cfg.dataset.fps,
+            metadata=metadata,
+        )
+        
+        # Get camera shapes for initialization
+        observation = robot.get_observation()
+        camera_shapes = {}
+        
+        # First try the standard format: observation.images.camera_name
+        for obs_name, obs_value in observation.items():
+            if obs_name.startswith("observation.images."):
+                cam_key = obs_name.replace("observation.images.", "")
+                if hasattr(obs_value, 'shape'):
+                    camera_shapes[cam_key] = (obs_value.shape[1], obs_value.shape[2], obs_value.shape[0])
+        
+        # If no images found, check if cameras are directly in observation (like 'left', 'right', 'top')
+        if not camera_shapes:
+            for obs_name, obs_value in observation.items():
+                # Check if this is a camera (has shape and is image-like)
+                if hasattr(obs_value, 'shape') and len(obs_value.shape) == 3:
+                    # Assume it's a camera if shape is (C, H, W) or (H, W, C)
+                    if obs_value.shape[0] in [1, 3, 4]:  # (C, H, W) format
+                        # shape is (C, H, W), we need (H, W, C)
+                        camera_shapes[obs_name] = (obs_value.shape[1], obs_value.shape[2], obs_value.shape[0])
+                    elif obs_value.shape[2] in [1, 3, 4]:  # (H, W, C) format
+                        # shape is already (H, W, C)
+                        camera_shapes[obs_name] = (obs_value.shape[0], obs_value.shape[1], obs_value.shape[2])
+        
+        if not camera_shapes:
+            logging.error(f"No camera images found in observation. Keys: {list(observation.keys())}")
+            raise ValueError("No camera images found in observation")
+        
+        logging.info(f"Found cameras: {list(camera_shapes.keys())}")
+        video_recorder.start_recording(camera_shapes)
+        logging.info(f"Video recording enabled: max {cfg.max_rec_steps} steps to {cfg.rec_dir}")
 
     with VideoEncodingManager(dataset):
         # Calculate how many episodes to record based on resume mode
@@ -529,6 +665,7 @@ def record(cfg: RecordConfig) -> LeRobotDataset:
                 status_display=status_display,
                 is_rerecord=is_rerecording,
                 episode_index=current_episode,
+                video_recorder=video_recorder,
             )
 
             status_display.clear()
@@ -598,6 +735,22 @@ def record(cfg: RecordConfig) -> LeRobotDataset:
             recorded_episodes += 1
 
     log_say("Stop recording", cfg.play_sounds, blocking=True)
+    
+    # Stop video recorder if active
+    if video_recorder:
+        if video_recorder.is_recording:
+            video_recorder.stop_recording()
+        video_recorder.save_summary()
+    
+    # Always move robot back to initial position after recording
+    logging.info("Moving robot to initial position...")
+    try:
+        # Send the initial position as action to return robot to start
+        robot.send_action(initial_position)
+        time.sleep(2.0)  # Give time for robot to move
+        logging.info("Robot returned to initial position")
+    except Exception as e:
+        logging.warning(f"Failed to move robot to initial position: {e}")
     
     # Wait for all async saves to complete before disconnecting
     if hasattr(dataset, 'wait_for_save_completion'):
