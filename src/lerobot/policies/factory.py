@@ -26,6 +26,7 @@ from lerobot.envs.configs import EnvConfig
 from lerobot.envs.utils import env_to_policy_features
 from lerobot.policies.act.configuration_act import ACTConfig
 from lerobot.policies.diffusion.configuration_diffusion import DiffusionConfig
+from lerobot.policies.dit.configuration_dit import DiTConfig
 from lerobot.policies.pi0.configuration_pi0 import PI0Config
 from lerobot.policies.pi0fast.configuration_pi0fast import PI0FASTConfig
 from lerobot.policies.pretrained import PreTrainedPolicy
@@ -46,6 +47,10 @@ def get_policy_class(name: str) -> PreTrainedPolicy:
         from lerobot.policies.diffusion.modeling_diffusion import DiffusionPolicy
 
         return DiffusionPolicy
+    elif name == "dit":
+        from lerobot.policies.dit.modeling_dit import DiTPolicy
+
+        return DiTPolicy
     elif name == "act":
         from lerobot.policies.act.modeling_act import ACTPolicy
 

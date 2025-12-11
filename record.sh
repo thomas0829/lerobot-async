@@ -87,15 +87,16 @@ lerobot-teleoperate \
 
 lerobot-record  \
  --robot.type=so100_follower \
- --robot.port=/dev/ttyACM0 \
- --robot.cameras='{ 
-    top: {type: opencv, index_or_path: 5, width: 1280, height: 720, fps: 30}
+ --robot.port=/dev/ttyACM1 \
+  --robot.cameras='{ 
+    wrist: {type: opencv, index_or_path: 6, width: 640, height: 480, "fps": 30}, 
+    top: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}
     }' \
  --robot.id=follower_left  \
  --display_data=false \
- --dataset.repo_id=thomas0829/eval_record_test \
- --dataset.single_task="Grab the doll" \
- --policy.path="/home/sean/lerobot/outputs/train/act_so100_test/checkpoints/last/pretrained_model"
+ --dataset.repo_id=thomas0829/eval_dit_test \
+ --dataset.single_task="Pick up four cubes and stack them in the middle." \
+ --policy.path="/home/prior/thomas/lerobot-v0.3.2/outputs/1204-so100-ditx-vit-clip-flow_matching/checkpoints/last/pretrained_model"
 
 
 # ls /dev/video*
@@ -107,29 +108,29 @@ lerobot-record  \
 
 lerobot-teleoperate \
   --robot.type=so100_follower \
-  --robot.port=/dev/ttyACM0 \
+  --robot.port=/dev/ttyACM1 \
   --robot.id=follower_right \
   --robot.cameras='{ 
-    wrist: {type: opencv, index_or_path: 4, width: 640, height: 480, "fps": 30}, 
-    top: {type: opencv, index_or_path: 9, width: 640, height: 480, fps: 30}
+    wrist: {type: opencv, index_or_path: 6, width: 640, height: 480, "fps": 30}, 
+    top: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}
     }' \
   --teleop.type=so100_leader \
-  --teleop.port=/dev/ttyACM1 \
+  --teleop.port=/dev/ttyACM0 \
   --teleop.id=leader_right \
   --display_data=true
 
 lerobot-record \
   --robot.type=so100_follower \
-  --robot.port=/dev/ttyACM0 \
+  --robot.port=/dev/ttyACM1 \
   --robot.id=follower_right \
   --robot.cameras='{ 
-    wrist: {type: opencv, index_or_path: 4, width: 640, height: 480, "fps": 30}, 
-    top: {type: opencv, index_or_path: 6, width: 640, height: 480, fps: 30}
+    wrist: {type: opencv, index_or_path: 6, width: 640, height: 480, "fps": 30}, 
+    top: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30}
     }' \
   --teleop.type=so100_leader \
-  --teleop.port=/dev/ttyACM1 \
+  --teleop.port=/dev/ttyACM0 \
   --teleop.id=leader_right \
-  --dataset.repo_id=thomas0829/put_the_cube_into_the_cup \
+  --dataset.repo_id=thomas0829/pick_up_four_cubes_and_stack_them_in_the_middle \
   --display_data=false \
-  --dataset.num_episodes=30 \
-  --dataset.single_task="Put the cube into the cup."
+  --dataset.num_episodes=50 \
+  --dataset.single_task="Pick up four cubes and stack them in the middle."

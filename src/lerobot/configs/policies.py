@@ -189,13 +189,32 @@ class PreTrainedConfig(draccus.ChoiceRegistry, HubMixin, abc.ABC):
         # apply cli overrides.
         # This is very ugly, ideally we'd like to be able to do that natively with draccus
         # something like --policy.path (in addition to --policy.type)
-        with draccus.config_type("json"):
-            orig_config = draccus.parse(cls, config_file, args=[])
+        
+        # Check if config has policy_type field (for custom policies like DiT)
+        with open(config_file) as f:
+            config_dict = json.load(f)
+        
+        # If policy_type exists and differs from type, temporarily override type
+        if "policy_type" in config_dict and config_dict.get("type") != config_dict.get("policy_type"):
+            original_type = config_dict.get("type")
+            config_dict["type"] = config_dict["policy_type"]
+            config_dict.pop("policy_type")  # Remove policy_type to avoid validation error
+            with tempfile.NamedTemporaryFile("w+", suffix=".json", delete=False) as temp_f:
+                json.dump(config_dict, temp_f)
+                temp_config_file = temp_f.name
+            
+            with draccus.config_type("json"):
+                orig_config = draccus.parse(cls, temp_config_file, args=[])
+            os.unlink(temp_config_file)
+        else:
+            with draccus.config_type("json"):
+                orig_config = draccus.parse(cls, config_file, args=[])
 
         with open(config_file) as f:
             config = json.load(f)
 
         config.pop("type")
+        config.pop("policy_type", None)  # Also remove policy_type if present
         with tempfile.NamedTemporaryFile("w+") as f:
             json.dump(config, f)
             config_file = f.name

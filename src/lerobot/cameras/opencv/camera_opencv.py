@@ -123,6 +123,8 @@ class OpenCVCamera(Camera):
         self.frame_lock: Lock = Lock()
         self.latest_frame: np.ndarray | None = None
         self.new_frame_event: Event = Event()
+        self.consecutive_failures: int = 0
+        self.max_consecutive_failures: int = 20  # Allow more failures with adaptive backoff
 
         self.rotation: int | None = get_cv2_rotation(config.rotation)
         self.backend: int = get_cv2_backend()
@@ -322,10 +324,15 @@ class OpenCVCamera(Camera):
 
         start_time = time.perf_counter()
 
+        # Single attempt - rely on background thread's adaptive backoff for handling failures
         ret, frame = self.videocapture.read()
-
-        if not ret or frame is None:
-            raise RuntimeError(f"{self} read failed (status={ret}).")
+        
+        if ret and frame is not None:
+            # Reset consecutive failure counter on success
+            self.consecutive_failures = 0
+        else:
+            self.consecutive_failures += 1
+            raise RuntimeError(f"{self} read failed (status={ret}). Consecutive failures: {self.consecutive_failures}")
 
         processed_frame = self._postprocess_image(frame, color_mode)
 
@@ -382,17 +389,26 @@ class OpenCVCamera(Camera):
         Internal loop run by the background thread for asynchronous reading.
 
         On each iteration:
-        1. Reads a color frame
-        2. Stores result in latest_frame (thread-safe)
-        3. Sets new_frame_event to notify listeners
+        1. Flushes old buffered frames using grab() to prevent latency buildup
+        2. Reads the latest color frame
+        3. Stores result in latest_frame (thread-safe)
+        4. Sets new_frame_event to notify listeners
 
         Stops on DeviceNotConnectedError, logs other errors and continues.
         
-        Note: Buffer size is already set to 1 in connect() via CAP_PROP_BUFFERSIZE,
-        which minimizes latency without needing explicit buffer flushing.
+        Note: Even though buffer size is set to 1 via CAP_PROP_BUFFERSIZE,
+        some drivers may still accumulate frames. We explicitly flush with grab()
+        to ensure we always get the most recent frame.
         """
         while not self.stop_event.is_set():
             try:
+                # Flush old frames from buffer before reading
+                # grab() quickly discards frames without retrieving pixel data
+                # This prevents reading stale frames when system is under load
+                for _ in range(3):
+                    self.videocapture.grab()
+                
+                # Now read() will get the freshest available frame
                 color_image = self.read()
 
                 with self.frame_lock:
@@ -403,6 +419,34 @@ class OpenCVCamera(Camera):
                 break
             except Exception as e:
                 logger.warning(f"Error reading frame in background thread for {self}: {e}")
+                
+                # Adaptive backoff strategy when camera is struggling
+                # Instead of failing immediately, give the system time to catch up
+                if self.consecutive_failures < 3:
+                    # First few failures: short pause (likely transient issue)
+                    time.sleep(0.05)
+                elif self.consecutive_failures < 10:
+                    # Medium failures: longer pause to let async save queue drain
+                    logger.warning(
+                        f"{self} struggling (failure #{self.consecutive_failures}). "
+                        f"Slowing down to let system catch up..."
+                    )
+                    time.sleep(0.2)
+                elif self.consecutive_failures < self.max_consecutive_failures:
+                    # Many failures: significant pause to reduce system load
+                    logger.warning(
+                        f"{self} having persistent issues (failure #{self.consecutive_failures}/{self.max_consecutive_failures}). "
+                        f"Pausing to reduce system load and let async save queue drain..."
+                    )
+                    time.sleep(0.5)
+                else:
+                    # Too many failures: give up to prevent saving bad data
+                    logger.error(
+                        f"{self} has failed {self.consecutive_failures} consecutive times. "
+                        f"Stopping background thread to prevent recording invalid data. "
+                        f"This usually indicates USB bandwidth exhaustion or camera hardware issues."
+                    )
+                    break
 
     def _start_read_thread(self) -> None:
         """Starts or restarts the background read thread if it's not running."""
@@ -452,7 +496,21 @@ class OpenCVCamera(Camera):
         if not self.is_connected:
             raise DeviceNotConnectedError(f"{self} is not connected.")
 
+        # Check if camera has failed too many times
+        if self.consecutive_failures >= self.max_consecutive_failures:
+            raise RuntimeError(
+                f"{self} has failed {self.consecutive_failures} consecutive times. "
+                f"Camera is not functioning properly. Please check camera connection and USB bandwidth. "
+                f"Recording has been stopped to prevent saving invalid data."
+            )
+
         if self.thread is None or not self.thread.is_alive():
+            # If thread died unexpectedly, check if it was due to failures
+            if self.consecutive_failures > 0:
+                raise RuntimeError(
+                    f"{self} background thread stopped due to {self.consecutive_failures} consecutive failures. "
+                    f"Please check camera connection and USB bandwidth."
+                )
             self._start_read_thread()
 
         # Check if we have a frame available
@@ -465,7 +523,7 @@ class OpenCVCamera(Camera):
                 thread_alive = self.thread is not None and self.thread.is_alive()
                 raise TimeoutError(
                     f"Timed out waiting for first frame from camera {self} after {timeout_ms} ms. "
-                    f"Read thread alive: {thread_alive}."
+                    f"Read thread alive: {thread_alive}. Consecutive failures: {self.consecutive_failures}"
                 )
             with self.frame_lock:
                 frame = self.latest_frame
